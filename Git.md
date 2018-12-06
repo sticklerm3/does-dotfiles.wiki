@@ -1,6 +1,6 @@
 # Git Stuff
 
-## On the Server
+## Git on the Server
 
 ### The SSH Protocol:
 
