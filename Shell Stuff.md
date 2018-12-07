@@ -48,7 +48,7 @@ git clone git@github.com:sticklerm3/my-mac-fish-functions.git $HOME/.config/fish
 - **fucktrash:** say "fuck you" to trash!
 - **fuckyou**: say fuck you to a directory or file (`rm -Rf`).
 - **lscleanup:** cleans up launch services to remove doubles from recents menus.
-- ** manp:** opens a manpage in preview creating a PDF of it.
+- **manp:** opens a manpage in preview creating a PDF of it.
 - **shutitdown:** Dealbreaker! Shut it down!
 - **spotoff:** disables Spotlight indexing.
 - **spoton:** enables Spotlight indexing.
@@ -56,26 +56,6 @@ git clone git@github.com:sticklerm3/my-mac-fish-functions.git $HOME/.config/fish
 - **tmstatus:** wrapper for the undocumented command `tmutil status`.
 - **yt:** youtube-dl shortcut.
 - **ytx:** youtube-dl shortcut to extract audio.
-=======
--   **afk:** locks your screen for when youre going away from keyboard.
--   **airlink:** makes a symbolic link to usr/local/sbin for the hidden mac airport command.
--   **airscan:** scans network using the airport command.
--   **brewup:** thourough brew update & cleanup.
--   **dscleanup:** recursively deletes .DS_Store files.
--   **fastbackup:** temporarily speeds up backups.
--   **flushdns:** DNS Flush.
--   **fucktrash:** say "fuck you" to trash!
--   **fuckyou**: say fuck you to a directory or file (`rm -Rf`).
--   **lscleanup:** cleans up launch services to remove doubles from recents menus.
--   **manp:** opens a manpage in preview creating a PDF of it.
--   **shutitdown:** Dealbreaker! Shut it down!
--   **spotoff:** disables Spotlight  indexing.
--   **spoton:** enables Spotlight indexing.
--   **sysupdater:** a way to update various software packages, all from one command!
--   **tmstatus:** wrapper for the undocumented command `tmutil status`.
--   **yt:** youtube-dl shortcut.
--   **ytx:** youtube-dl shortcut to extract audio.
->>>>>>> 5e6104d638403aaa3a4852c6b8dfdfd2c723ef9c
 
 ## zsh
 
@@ -96,7 +76,7 @@ sudo -s 'echo /usr/local/bin/zsh >> /etc/shells' && chsh -s /usr/local/bin/zsh
 
 Add these lines to the bottom of your `.zshrc` to enable the formulas installed above:
 
-```zsh
+```sh
 source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/local/share/zsh-history-substring-search/zsh-history-substring-search.zsh
@@ -106,7 +86,7 @@ source /usr/local/share/zsh-history-substring-search/zsh-history-substring-searc
 
 Oh-my-zsh is a plugin manager for the zsh shell. To install, paste the script below into your terminal.
 
-```shell
+```sh
 $ sh -c "$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
 ```
 
@@ -114,26 +94,26 @@ $ sh -c "$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools
 
 **noreallyjustfuckingstopalready** - Resets the DNS cache correctly for whichever version of MacOS (or OS X) youre on. To install:
 
-```zzh
+```sh
 cd ~/.oh-my-zsh/custom/plugins
 git clone git@github.com:eventi/noreallyjustfuckingstopalready.git
 ```
 
 Then add to your plugins list in your `.zshrc`:
 
-```zsh
+```sh
 plugins+=(noreallyjustfuckingstopalready)
 ```
 
 **zsh-better-npm-completion** - Better completion for `npm`
 
-```zsh
+```sh
 git clone https://github.com/lukechilds/zsh-better-npm-completion ~/.oh-my-zsh/custom/plugins/zsh-better-npm-completion
 ```
 
 Then load as a plugin in your `.zshrc`
 
-```zsh
+```sh
 plugins+=(zsh-better-npm-completion)
 ```
 
@@ -141,13 +121,13 @@ plugins+=(zsh-better-npm-completion)
 
 Clone this repository into `$ZSH_CUSTOM/plugins` (by default `~/.oh-my-zsh/custom/plugins`)
 
-```zsh
+```sh
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 ```
 
 Add the plugin to the list of plugins for Oh My Zsh to load (inside `~/.zshrc`):
 
-```zsh
+```sh
 plugins=(zsh-autosuggestions)
 ```
 
@@ -155,13 +135,13 @@ plugins=(zsh-autosuggestions)
 
 Clone the repository inside your oh-my-zsh repo:
 
-```zsh
+```sh
 git clone https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugins/zsh-completions
 ```
 
 Enable it in your `.zshrc` by adding it to your plugin list and reloading the completion:
 
-```zsh
+```sh
 plugins=(… zsh-completions)
 autoload -U compinit && compinit
 ```
