@@ -38,7 +38,7 @@ curl -L https://get.oh-my.fish | fish
 -   **fucktrash:** say "fuck you" to trash!
 -   **fuckyou**: say fuck you to a directory or file (`rm -Rf`).
 -   **lscleanup:** cleans up launch services to remove doubles from recents menus.
--   ** manp:** opens a manpage in preview creating a PDF of it.
+-   **manp:** opens a manpage in preview creating a PDF of it.
 -   **shutitdown:** Dealbreaker! Shut it down!
 -   **spotoff:** disables Spotlight  indexing.
 -   **spoton:** enables Spotlight indexing.
