@@ -5,10 +5,15 @@
 ## plexamp keyboard commands
 
 **space** - _toggle play/pause_
+
 `l`- show lyrics _(that’s a lowercase “L”)_
+
 `esc` - hide lyrics, play queue, or discovery
+
 `/` - toggle the visualizer on or off
+
 `,` - previous visualizer
+
 `.` - next visualizer
 
 _There are other keybinds or general keys that are available even when Plexamp is not the focused app._
@@ -30,7 +35,7 @@ Mac: `Command+Option+Up` / `Command+Option+Down`
 
 ### Preferred Installation method:
 
-```shell
+```sh
 $ cd /Applications
 $ git clone https://github.com/Tautulli/Tautulli.git
 $ cd Tautulli

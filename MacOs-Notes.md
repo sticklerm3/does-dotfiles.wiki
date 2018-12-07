@@ -344,3 +344,4 @@ sudo softwareupdate -ia
 - [Awesome Mac](https://github.com/jaywcjlove/awesome-mac)
 - [Awesome Mac CLI](github.co/herrbischoff/awesome-macos-command-line)
 - [The Eclectic Light Company](https://eclecticlight.co)
+- [Pondini Mirror Site](http://www.baligu.com/pondini/TM/Home.html)
