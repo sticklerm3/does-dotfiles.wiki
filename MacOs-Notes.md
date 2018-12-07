@@ -2,7 +2,9 @@
 
 My wiki for notes and resources and I play more with MacOs
 
-## To install XCode command line tools:
+# Homebrew
+
+## First you must make sure you have the XCode CLI tools installed:
 
 ```sh
 xcode-select --install
@@ -17,11 +19,16 @@ sudo xcodebuild -license accept
 $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
+```sh
+# Checks installed formula to your global brewfile and informs you what will be (un)/installed before it does so
+$ brew bundle cleanup --global --dryrun
+```
+
 ## Finder
 
 #### Show Hidden Files
 
-```bash
+```sh
 # Show All
 defaults write com.apple.finder AppleShowAllFiles true
 
@@ -31,19 +38,19 @@ defaults write com.apple.finder AppleShowAllFiles false
 
 #### Remove Protected Flag
 
-```bash
+```sh
 sudo chflags -R nouchg /path/to/file/or/folder
 ```
 
 #### Show Full Path in Finder Title
 
-```bash
+```sh
 defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
 ```
 
 #### Path Bar
 
-```bash
+```sh
 # Show
 defaults write com.apple.finder ShowPathbar -bool true
 
@@ -55,43 +62,43 @@ defaults write com.apple.finder ShowPathbar -bool false
 
 #### List All Hardware Ports
 
-```bash
+```sh
 networksetup -listallhardwareports
 ```
 
 #### Remaining Battery Percentage
 
-```bash
+```sh
 pmset -g batt | egrep "([0-9]+\%).*" -o --colour=auto | cut -f1 -d';'
 ```
 
 #### Remaining Battery Time
 
-```bash
+```sh
 pmset -g batt | egrep "([0-9]+\%).*" -o --colour=auto | cut -f3 -d';'
 ```
 
 #### Show Connected Device's UDID
 
-```bash
+```sh
 system_profiler SPUSBDataType | sed -n -e '/iPad/,/Serial/p' -e '/iPhone/,/Serial/p'
 ```
 
 #### Show Current Screen Resolution
 
-```bash
+```sh
 system_profiler SPDisplaysDataType | grep Resolution
 ```
 
 #### Show CPU Brand String
 
-```bash
+```sh
 sysctl -n machdep.cpu.brand_string
 ```
 
 ### Infrared Receiver
 
-```bash
+```sh
 # Status
 defaults read /Library/Preferences/com.apple.driver.AppleIRController DeviceEnabled
 
@@ -106,7 +113,7 @@ defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceEna
 
 ### To use backspace to go back a page
 
-```bash
+```sh
 # Enable
 defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebKit2BackspaceKeyNavigationEnabled -bool YES
 
@@ -116,7 +123,7 @@ defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebK
 
 ### Enable Develop Menu and Web Inspector
 
-```bash
+```sh
 defaults write com.apple.Safari IncludeInternalDebugMenu -bool true && \
 defaults write com.apple.Safari IncludeDevelopMenu -bool true && \
 defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true && \
@@ -128,31 +135,31 @@ defaults write -g WebKitDeveloperExtras -bool true
 
 ### Turn Spotlight indexing off:
 
-```bash
+```sh
 $ sudo mdutil -a -i off
 ```
 
 ### Erase the current index for all volumes:
 
-```bash
+```sh
 $ sudo mdutil -E /
 ```
 
 ### To turn spotlight indexing back on:
 
-```bash
+```sh
 $ sudo mdutil -a -i on
 ```
 
 ### Search via Spotlight
 
-```bash
+```sh
 mdfind -name 'searchterm'
 ```
 
 ### Show Spotlight Indexed Metadata
 
-```bash
+```sh
 mdls /path/to/file
 ```
 
@@ -166,13 +173,13 @@ mdls /path/to/file
 >
 > This was not the intended default behavior, so this has been changed in macOS 10.12.2. ([Source](https://developer.apple.com/library/archive/technotes/tn2449/_index.html))
 
-```bash
+```sh
 ssh-add -K /path/to/private_key
 ```
 
 Then add to `~/.ssh/config`:
 
-```bash
+```sh
 Host server.example.com
     IdentityFile /path/to/private_key
     UseKeychain yes
@@ -180,7 +187,7 @@ Host server.example.com
 
 #### Remote Login
 
-```bash
+```sh
 # Enable remote login
 sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 
@@ -192,7 +199,7 @@ sudo launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
 
 #### Join a Wi-Fi Network
 
-```bash
+```sh
 networksetup -setairportnetwork en0 WIFI_SSID WIFI_PASSWORD
 ```
 
@@ -200,31 +207,31 @@ networksetup -setairportnetwork en0 WIFI_SSID WIFI_PASSWORD
 
 Create a symbolic link to the airport command for easy access:
 
-```bash
+```sh
 sudo ln -s /System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport /usr/local/bin/airport
 ```
 
 Run a wireless scan:
 
-```bash
+```sh
 airport -s
 ```
 
 #### Show Current SSID
 
-```bash
+```sh
 /System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport -I | awk '/ SSID/ {print substr($0, index($0, $2))}'
 ```
 
 #### Show Local IP Address
 
-```bash
+```sh
 ipconfig getifaddr en0
 ```
 
 #### Show Wi-Fi Connection History
 
-```bash
+```sh
 defaults read /Library/Preferences/SystemConfiguration/com.apple.airport.preferences | grep LastConnected -A 7
 ```
 
@@ -232,13 +239,13 @@ defaults read /Library/Preferences/SystemConfiguration/com.apple.airport.prefere
 
 Exchange SSID with the SSID of the access point you wish to query the password from.
 
-```bash
+```sh
 security find-generic-password -D "AirPort network password" -a "SSID" -gw
 ```
 
 #### Turn on Wi-Fi Adapter
 
-```bash
+```sh
 networksetup -setairportpower en0 on
 ```
 
@@ -246,25 +253,25 @@ networksetup -setairportpower en0 on
 
 ### Prevent TM from prompting to use new HD's as a backup volume:
 
-```bash
+```sh
 sudo defaults write /Library/Preferences/com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
 ```
 
 ### Verify Backups:
 
-```bash
+```sh
 $ sudo tmutil verifychecksums /path/to/backup
 ```
 
 ### List local snapshots:
 
-```bash
+```sh
 $ tmutil listlocalsnapshots /
 ```
 
 ### Temporarily speeds up backups:
 
-```bash
+```sh
 $ sudo sysctl debug.lowpri_throttle_enabled=0
 ```
 
@@ -272,7 +279,7 @@ $ sudo sysctl debug.lowpri_throttle_enabled=0
 
 ### AirDrop
 
-```bash
+```sh
 # Enable AirDrop over Ethernet and on Unsupported Macs
 defaults write com.apple.NetworkBrowser BrowseAllInterfaces -bool true
 
@@ -287,7 +294,7 @@ defaults write com.apple.NetworkBrowser DisableAirDrop -bool YES
 
 Leaving this turned on is useless when you're using SSDs.
 
-```bash
+```sh
 sudo pmset -a sms 0
 ```
 
@@ -302,7 +309,7 @@ sudo pmset -a sms 0
 
 ### Enable 3 finger drag via CLI:
 
-```bash
+```sh
 defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerSwipeGesture -int 1
 ```
 
@@ -310,7 +317,7 @@ defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerSwipeGe
 
 #### Install All Available Software Updates
 
-```bash
+```sh
 sudo softwareupdate -ia
 ```
 
@@ -321,3 +328,4 @@ sudo softwareupdate -ia
 - [Apple Hardware Test](https://github.com/upekkha/AppleHardwareTest)
 - [Awesome Mac](https://github.com/jaywcjlove/awesome-mac)
 - [Awesome Mac CLI](github.co/herrbischoff/awesome-macos-command-line)
+- [The Eclectic Light Company](https://eclecticlight.co)
