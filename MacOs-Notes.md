@@ -7,10 +7,10 @@ My wiki for notes and resources and I play more with MacOs
 ## First you must make sure you have the XCode CLI tools installed:
 
 ```sh
-xcode-select --install
+$ xcode-select --install
 
 # Accept user agreement
-sudo xcodebuild -license accept
+$ sudo xcodebuild -license accept
 ```
 
 ## To Install Homebrew:
@@ -19,7 +19,22 @@ sudo xcodebuild -license accept
 $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
+## Commonly Used Commands
+
 ```sh
+# lists formuas free of dependancies
+$ brew leaves
+
+# search formulas description for foo
+$ brew search --desc foo
+```
+
+## Brew Bundle
+
+```sh
+# creates a global Brewfile for the system at $HOME/.Brewfile
+$ brew bundle dump --global
+
 # Checks installed formula to your global brewfile and informs you what will be (un)/installed before it does so
 $ brew bundle cleanup --global --dryrun
 ```
