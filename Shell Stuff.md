@@ -31,6 +31,7 @@ curl -L https://get.oh-my.fish | fish
 
 ### My Fish Functions
 
+<<<<<<< HEAD
 Using Mackup, functions will be restored to their default installation location (`~/.config/fish/functions`). If your Dropbox is unavailable, use git:
 
 ```sh
@@ -55,6 +56,26 @@ git clone git@github.com:sticklerm3/my-mac-fish-functions.git $HOME/.config/fish
 - **tmstatus:** wrapper for the undocumented command `tmutil status`.
 - **yt:** youtube-dl shortcut.
 - **ytx:** youtube-dl shortcut to extract audio.
+=======
+-   **afk:** locks your screen for when youre going away from keyboard.
+-   **airlink:** makes a symbolic link to usr/local/sbin for the hidden mac airport command.
+-   **airscan:** scans network using the airport command.
+-   **brewup:** thourough brew update & cleanup.
+-   **dscleanup:** recursively deletes .DS_Store files.
+-   **fastbackup:** temporarily speeds up backups.
+-   **flushdns:** DNS Flush.
+-   **fucktrash:** say "fuck you" to trash!
+-   **fuckyou**: say fuck you to a directory or file (`rm -Rf`).
+-   **lscleanup:** cleans up launch services to remove doubles from recents menus.
+-   **manp:** opens a manpage in preview creating a PDF of it.
+-   **shutitdown:** Dealbreaker! Shut it down!
+-   **spotoff:** disables Spotlight  indexing.
+-   **spoton:** enables Spotlight indexing.
+-   **sysupdater:** a way to update various software packages, all from one command!
+-   **tmstatus:** wrapper for the undocumented command `tmutil status`.
+-   **yt:** youtube-dl shortcut.
+-   **ytx:** youtube-dl shortcut to extract audio.
+>>>>>>> 5e6104d638403aaa3a4852c6b8dfdfd2c723ef9c
 
 ## zsh
 
