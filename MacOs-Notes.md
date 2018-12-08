@@ -2,6 +2,10 @@
 
 My wiki for notes and resources and I play more with MacOs
 
+# Startup Key Combos
+
+<kbd>R</kbd> - Boots into Recovery Mode
+
 # Homebrew
 
 ## First you must make sure you have the XCode CLI tools installed:
