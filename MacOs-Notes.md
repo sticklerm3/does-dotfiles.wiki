@@ -171,25 +171,25 @@ $ networksetup -listallhardwareports
 $ pmset -g batt | egrep "([0-9]+\%).*" -o --colour=auto | cut -f1 -d';'
 ```
 
-#### Remaining Battery Time
+### Remaining Battery Time
 
 ```sh
 $ pmset -g batt | egrep "([0-9]+\%).*" -o --colour=auto | cut -f3 -d';'
 ```
 
-#### Show Connected Device's UDID
+### Show Connected Device's UDID
 
 ```sh
 $ system_profiler SPUSBDataType | sed -n -e '/iPad/,/Serial/p' -e '/iPhone/,/Serial/p'
 ```
 
-#### Show Current Screen Resolution
+### Show Current Screen Resolution
 
 ```sh
 $ system_profiler SPDisplaysDataType | grep Resolution
 ```
 
-#### Show CPU Brand String
+### Show CPU Brand String
 
 ```sh
 $ sysctl -n machdep.cpu.brand_string
@@ -206,6 +206,12 @@ $ defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceE
 
 # Disable
 $ defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceEnabled -int 0
+```
+
+### Display Serial Number
+
+```sh
+$ system_profiler SPHardwareDataType|grep "Serial Number (system)" |awk '{print $4}'
 ```
 
 # Safari
@@ -345,7 +351,7 @@ $ security find-generic-password -D "AirPort network password" -a "SSID" -gw
 ### Turn on Wi-Fi Adapter
 
 ```sh
-networksetup -setairportpower en0 on
+$ networksetup -setairportpower en0 on
 ```
 
 # Time Machine
