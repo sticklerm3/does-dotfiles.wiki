@@ -1,6 +1,7 @@
-# Matt Does Dotfiles! 
+# The Death Star User Manual
 
-*Welcome to the does-dotfiles wiki!*
+![](https://i.imgur.com/ZkPcKh2.jpg)
 
-This is mostly just my place for personal notes, cheat sheets, docs, and references/resources. Hopefully some people find this useful if it's ever found, and if so, and you notice something wrong, don't be afraid to suggest an edit! 
- 
+_This manual is intended for the Emperor and his guards only. Any attempt by rebel scum to abuse this manual will result in immediate arm dismemberment._
+
+![](https://media3.giphy.com/media/3oKIPzLXQYb2Bn5PLG/giphy.gif?cid=4bf119fc5c1449eb2e6d6c7545e9382e)
