@@ -1,35 +1,103 @@
-# Matt Does Dotfiles!
+# macOS stuff
 
-My wiki for notes and resources and I play more with MacOs
+My notes on macOS including resources, CLI stuff, referances and more!
 
-# Startup Key Combos
+<!-- TOC -->
 
-<kbd>C</kbd> - Start up from a bootable CD, DVD, or USB thumb drive (such as macOS install media)
+- [macOS stuff](#macos-stuff)
+- [Boot/Startup](#bootstartup)
+  - [Startup Key Combos](#startup-key-combos)
+  - [Boot Options](#boot-options)
+    - [Less commonly used boot-args](#less-commonly-used-boot-args)
+      - ["reverse clamshell" mode](#reverse-clamshell-mode)
+      - [Kernel Debugging](#kernel-debugging)
+      - [Working with Darwin boot arguments](#working-with-darwin-boot-arguments)
+- [Finder](#finder)
+  - [Keyboard Commands](#keyboard-commands)
+    - [Show Hidden Files](#show-hidden-files)
+    - [Remove Protected Flag](#remove-protected-flag)
+    - [Show Full Path in Finder Title](#show-full-path-in-finder-title)
+    - [Path Bar](#path-bar)
+- [Hardware Information](#hardware-information)
+  - [List All Hardware Ports](#list-all-hardware-ports)
+  - [Remaining Battery Percentage](#remaining-battery-percentage)
+  - [Remaining Battery Time](#remaining-battery-time)
+  - [Show Connected Device's UDID](#show-connected-devices-udid)
+  - [Show Current Screen Resolution](#show-current-screen-resolution)
+  - [Show CPU Brand String](#show-cpu-brand-string)
+  - [Infrared Receiver](#infrared-receiver)
+  - [Display Serial Number](#display-serial-number)
+- [Browsers](#browsers)
+  - [Safari](#safari)
+    - [To use backspace to go back a page](#to-use-backspace-to-go-back-a-page)
+    - [Enable Develop Menu and Web Inspector](#enable-develop-menu-and-web-inspector)
+  - [Firefox](#firefox)
+- [Spotlight](#spotlight)
+  - [Turn Spotlight indexing off:](#turn-spotlight-indexing-off)
+  - [Erase the current index for all volumes:](#erase-the-current-index-for-all-volumes)
+  - [To turn spotlight indexing back on:](#to-turn-spotlight-indexing-back-on)
+  - [Search via Spotlight](#search-via-spotlight)
+  - [Show Spotlight Indexed Metadata](#show-spotlight-indexed-metadata)
+- [SSH](#ssh)
+  - [Permanently Add Private Key Passphrase to SSH Agent](#permanently-add-private-key-passphrase-to-ssh-agent)
+  - [Remote Login](#remote-login)
+- [Wi-Fi<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->](#wi-fi---toc-depthfrom1-depthto6-withlinks1-updateonsave1-orderedlist0---)
+  - [Join a Wi-Fi Network](#join-a-wi-fi-network)
+  - [Scan Available Access Points](#scan-available-access-points)
+  - [Run a wireless scan:](#run-a-wireless-scan)
+  - [Show Current SSID](#show-current-ssid)
+  - [Show Local IP Address](#show-local-ip-address)
+  - [Show Wi-Fi Connection History](#show-wi-fi-connection-history)
+  - [Show Wi-Fi Network Passwords](#show-wi-fi-network-passwords)
+  - [Turn on Wi-Fi Adapter](#turn-on-wi-fi-adapter)
+  - [Sniff wireless traffic on network](#sniff-wireless-traffic-on-network)
+- [Disk Utility](#disk-utility)
+  - [`diskutil`](#diskutil)
+- [Time Machine](#time-machine)
+  - [Common `tmutil` Commands](#common-tmutil-commands)
+    - [Enabling/Disabling Time Machine](#enablingdisabling-time-machine)
+    - [List all available backups](#list-all-available-backups)
+    - [List local snapshots](#list-local-snapshots)
+    - [Get information about the current Time Machine destination](#get-information-about-the-current-time-machine-destination)
+    - [Get information about the currently running backup](#get-information-about-the-currently-running-backup)
+    - [Exclude a folder from backup.](#exclude-a-folder-from-backup)
+    - [Include a folder that was previously excluded.](#include-a-folder-that-was-previously-excluded)
+  - ["Advanced" `tmutil` commands](#advanced-tmutil-commands)
+    - [Prevent TM from prompting to use new HD's as a backup volume](#prevent-tm-from-prompting-to-use-new-hds-as-a-backup-volume)
+    - [Verify Backups](#verify-backups)
+    - [Temporarily speeds up backups](#temporarily-speeds-up-backups)
+    - [Inherit an existing backup history](#inherit-an-existing-backup-history)
+    - [Associate a volume with an existing machine backup](#associate-a-volume-with-an-existing-machine-backup)
+    - [Make a backup of the current Time Machine LaunchDaemon](#make-a-backup-of-the-current-time-machine-launchdaemon)
+      - [Helpful resources](#helpful-resources)
+- [Misc](#misc)
+  - [AirDrop](#airdrop)
+    - [Disable Sudden Motion Sensor](#disable-sudden-motion-sensor)
+    - [Location of startup items:](#location-of-startup-items)
+    - [Enable 3 finger drag via CLI:](#enable-3-finger-drag-via-cli)
+    - [Software Update](#software-update)
+      - [Install All Available Software Updates](#install-all-available-software-updates)
+- [Resources](#resources)
 
-<kbd>D</kbd> - Start up in Apple Hardware Test (AHT)
+<!-- /TOC -->
 
+# Boot/Startup
+
+## Startup Key Combos
+
+<kbd>C</kbd> - Start up from a bootable CD, DVD, or USB thumb drive (such as macOS install media)  
+<kbd>D</kbd> - Start up in Apple Hardware Test (AHT)  
 <kbd>CMD</kbd>+<kbd>ALT</kbd>+<kbd>P</kbd>+<kbd>R</kbd> - Reset NVRAM
-Press until you hear startup sound a second time.
-
-<kbd>ALT</kbd> - Start up in Startup Manager, where you can select an macOS volume or network volume to start from.
-
-<kbd>Eject</kbd> or <kbd>F12</kbd> - Ejects any removable media, such as an optical disc.
-Alternatively, you can hold the mouse or trackpad button.
-
-<kbd>N</kbd> - Attempt to start up from a compatible network server (NetBoot).
-
-<kbd>T</kbd> - Start up in Target Disk Mode.
-
-<kbd>SHIFT</kbd> - Start up in Safe Boot mode and temporarily disable login items.
-
-<kbd>CMD</kbd>+<kbd>V</kbd> - Start up in Verbose mode.
-
-<kbd>CMD</kbd>+<kbd>S</kbd> - Start up in Single-User mode.
-
-<kbd>ALT</kbd>+<kbd>N</kbd> - Start from a NetBoot server using the default boot image.
-
-<kbd>CMD</kbd>+<kbd>R</kbd> - Start from the macOS Recovery System; Available on Macs that ship with macOS Lion or newer. Some CPUs require an EFI BootROM update to support this feature.
-
+Press until you hear startup sound a second time.  
+<kbd>ALT</kbd> - Start up in Startup Manager, where you can select an macOS volume or network volume to start from.  
+<kbd>Eject</kbd> or <kbd>F12</kbd> - Ejects any removable media, such as an optical disc. Alternatively, you can hold the mouse or trackpad button.  
+<kbd>N</kbd> - Attempt to start up from a compatible network server (NetBoot).  
+<kbd>T</kbd> - Start up in Target Disk Mode.  
+<kbd>SHIFT</kbd> - Start up in Safe Boot mode and temporarily disable login items.  
+<kbd>CMD</kbd>+<kbd>V</kbd> - Start up in Verbose mode.  
+<kbd>CMD</kbd>+<kbd>S</kbd> - Start up in Single-User mode.  
+<kbd>ALT</kbd>+<kbd>N</kbd> - Start from a NetBoot server using the default boot image.  
+<kbd>CMD</kbd>+<kbd>R</kbd> - Start from the macOS Recovery System; Available on Macs that ship with macOS Lion or newer. Some CPUs require an EFI BootROM update to support this feature.  
 <kbd>CMD</kbd>+<kbd>ALT</kbd>+<kbd>R</kbd> - Download and start macOS Recovery System. A network connection is required for this to work.
 
 > For the best experience with startup keys, press the keys immediately after the startup tone plays.
@@ -51,12 +119,12 @@ $ sudo nvram boot-args=""
 
 # or
 
-$ sudo nvram -d boot-args
+$ sudo nvram -d name
 ```
 
-## Less commonly used boot-args
+### Less commonly used boot-args
 
-### "reverse clamshell" mode
+#### "reverse clamshell" mode
 
 > When you close the display but connect the system to an external monitor and keyboard the system will stay awake. After running this command, when connecting an external monitor, the internal display will be disabled, which can be beneficial in some situations such as those where you are mirroring your desktop but wish to run the external display at a higher resolution than your laptop can run.
 
@@ -64,7 +132,7 @@ $ sudo nvram -d boot-args
 $ sudo nvram boot-args="iog=0x0"
 ```
 
-### Kernel Debugging
+#### Kernel Debugging
 
 > This is a combination of kernel debugging features that will show you extra information about the kernel's processes, which can be exceptionally useful if a system is experiencing kernel panics.
 
@@ -74,54 +142,36 @@ $ sudo nvram boot-args="debug=0x144"
 
 [Source](https://www.cnet.com/news/boot-argument-options-in-os-x/)
 
-# Homebrew
+#### Working with Darwin boot arguments
 
-## brew
-
-**First you must make sure you have the XCode CLI tools installed:**
+**edit this file to manually edit boot-args**
 
 ```sh
-$ xcode-select --install
-
-# Accept user agreement
-$ sudo xcodebuild -license accept
-```
-
-### Installation
-
-```ruby
-$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-```
-
-### Commonly Used Commands
-
-```sh
-# install formula
-$ brew install formula
-
-# search formulas description for foo
-$ brew search --desc formula
-
-# list all intalled formula
-$ brew list
-
-# lists formulas free of dependancies
-$ brew leaves
-```
-
-## brew cask
-
-## brew bundle
-
-```sh
-# creates a global Brewfile for the system at $HOME/.Brewfile
-$ brew bundle dump --global
-
-# Checks installed formula to your global brewfile and informs you what will be (un)/installed before it does so
-$ brew bundle cleanup --global --dryrun
+/Library/Preferences/SystemConfiguration/com.apple.Boot.plist
 ```
 
 # Finder
+
+## Keyboard Commands
+
+<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>R</kbd> - opens AirDrop
+<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>A</kbd> - opens the Applications folder
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> - Opens Computer
+<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>H</kbd> - opens your Home folder
+<kbd>cmd</kbd>+<kbd>Option</kbd>+<kbd>L</kbd> - Opens Downloads
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> - Opens iCloud Drive
+<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>D</kbd> - opens the Desktop folder
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> - Opens Documents
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> - Opens Library
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> - Opens Network
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> - Opens Recents
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> - Opens Utilities
+<kbd>cmd</kbd>+<kbd>,</kbd> - opens preferences
+
+> **This is a universal command and will work in mostly all applications that have a preferences pane.**
+
+<kbd>cmd</kbd>+<kbd>space</kbd> - Toggles Spotlight
+<kbd>cmd</kbd>+<kbd>tab</kbd> - Toggles application switcher
 
 ### Show Hidden Files
 
@@ -214,7 +264,9 @@ $ defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceE
 $ system_profiler SPHardwareDataType|grep "Serial Number (system)" |awk '{print $4}'
 ```
 
-# Safari
+# Browsers
+
+## Safari
 
 ### To use backspace to go back a page
 
@@ -234,6 +286,23 @@ defaults write com.apple.Safari IncludeDevelopMenu -bool true && \
 defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true && \
 defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebKit2DeveloperExtrasEnabled -bool true && \
 defaults write -g WebKitDeveloperExtras -bool true
+```
+
+## Firefox
+
+Many Mozilla apps have a hidden CLI interface feature built within them. The following example will `cd` into the application then start the profile manager.
+
+```sh
+$ cd /Applications/Firefox.app/Contents/MacOS
+$ ./firefox -ProfileManager
+```
+
+To save some time and typing create an alias to the location.
+
+```sh
+ln -s /Applications/Firefox.app/Contents/MacOS/firefox-bin /usr/local/bin/firefox
+
+$ alias firefox="/Applications/Firefox.app/Contents/MacOS/firefox"
 ```
 
 # Spotlight
@@ -294,13 +363,13 @@ Host server.example.com
 
 ```sh
 # Enable remote login
-$ sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
+$ sudo systemsetup -setremotelogin on
 
 # Disable remote login
-$ sudo launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
+$ sudo systemsetup -setremotelogin off
 ```
 
-# Wi-Fi
+# Wi-Fi<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 ### Join a Wi-Fi Network
 
@@ -354,6 +423,64 @@ $ security find-generic-password -D "AirPort network password" -a "SSID" -gw
 $ networksetup -setairportpower en0 on
 ```
 
+### Sniff wireless traffic on network
+
+```sh
+$ airport sniff 1
+```
+
+# Disk Utility
+
+## `diskutil`
+
+_Taken from the man-page for `diskutil` in High Sierra_
+
+```
+Usage:  diskutil [quiet] <verb> <options>, where <verb> is as follows:
+
+     list                 (List the partitions of a disk)
+     info[rmation]        (Get information on a specific disk or partition)
+     listFilesystems      (List file systems available for formatting)
+     activity             (Continuous log of system-wide disk arbitration)
+
+     u[n]mount            (Unmount a single volume)
+     unmountDisk          (Unmount an entire disk (all volumes))
+     eject                (Eject a disk)
+     mount                (Mount a single volume)
+     mountDisk            (Mount an entire disk (all mountable volumes))
+
+     enableJournal        (Enable HFS+ journaling on a mounted HFS+ volume)
+     disableJournal       (Disable HFS+ journaling on a mounted HFS+ volume)
+     moveJournal          (Move the HFS+ journal onto another volume)
+     enableOwnership      (Exact on-disk User/Group IDs on a mounted volume)
+     disableOwnership     (Ignore on-disk User/Group IDs on a mounted volume)
+
+     rename[Volume]       (Rename a volume)
+
+     verifyVolume         (Verify the file system data structures of a volume)
+     repairVolume         (Repair the file system data structures of a volume)
+
+     verifyDisk           (Verify the components of a partition map of a disk)
+     repairDisk           (Repair the components of a partition map of a disk)
+
+     eraseDisk            (Erase an existing disk, removing all volumes)
+     eraseVolume          (Erase an existing volume)
+     reformat             (Erase an existing volume with same name and type)
+     eraseOptical         (Erase optical media (CD/RW, DVD/RW, etc.))
+     zeroDisk             (Erase a disk, writing zeros to the media)
+     randomDisk           (Erase a disk, writing random data to the media)
+     secureErase          (Securely erase a disk or freespace on a volume)
+
+     partitionDisk        ((re)Partition a disk, removing all volumes)
+     resizeVolume         (Resize a volume, increasing or decreasing its size)
+     splitPartition       (Split an existing partition into two or more)
+     mergePartitions      (Combine two or more existing partitions into one)
+
+     appleRAID <verb>     (Perform additional verbs related to AppleRAID)
+     coreStorage <verb>   (Perform additional verbs related to CoreStorage)
+     apfs <verb>          (Perform additional verbs related to APFS)
+```
+
 # Time Machine
 
 ## Common `tmutil` Commands
@@ -404,21 +531,21 @@ $ tmutil addexclusion /Users/elliot/Downloads
 $ tmutil removeexclusion /Users/Batman/Downloads
 ```
 
-## Advanced `tmutil` commands
+## "Advanced" `tmutil` commands
 
-### Prevent TM from prompting to use new HD's as a backup volume:
+### Prevent TM from prompting to use new HD's as a backup volume
 
 ```sh
 $ sudo defaults write /Library/Preferences/com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
 ```
 
-### Verify Backups:
+### Verify Backups
 
 ```sh
 $ sudo tmutil verifychecksums /path/to/backup
 ```
 
-### Temporarily speeds up backups:
+### Temporarily speeds up backups
 
 ```sh
 $ sudo sysctl debug.lowpri_throttle_enabled=0
@@ -442,6 +569,11 @@ $ sudo tmutil associatedisk -a "/Volumes/Macintosh HD" "/Volumes/Macintosh HD/Ba
 $ sudo cp /System/Library/LaunchDaemons/com.apple.backupd-auto.plist /System/Library/LaunchDaemons/com.apple.backupd-auto.plist.original
 ```
 
+#### Helpful resources
+
+- [Pondini Mirror Site](http://www.baligu.com/pondini/TM/Home.html)
+- [Timedog](https://github.com/nlfiedler/timedog)
+
 # Misc
 
 ## AirDrop
@@ -457,7 +589,7 @@ $ defaults remove com.apple.NetworkBrowser DisableAirDrop
 $ defaults write com.apple.NetworkBrowser DisableAirDrop -bool YES
 ```
 
-#### Disable Sudden Motion Sensor
+### Disable Sudden Motion Sensor
 
 _Leaving this turned on is useless when you're using SSDs._
 
@@ -468,10 +600,20 @@ $ sudo pmset -a sms 0
 ### Location of startup items:
 
 ```
+# OS X Per-user agents.
 /System/Library/LaunchAgents/
+
+# OS X System wide daemons.
 /System/Library/LaunchDaemons/
+
+# Per-user agents provided by the administrator.
 /Library/LaunchAgents/
+
+# System wide daemons provided by the administrator
 /Library/LaunchDaemons/
+
+# Per-user agents provided by the user.
+~/Library/LaunchAgents/
 ```
 
 ### Enable 3 finger drag via CLI:
@@ -492,8 +634,13 @@ $ sudo softwareupdate -ia
 
 # Resources
 
-- [Apple Hardware Test](https://github.com/upekkha/AppleHardwareTest)
+- [Apple Hardware Test Downloads](https://github.com/upekkha/AppleHardwareTest)
 - [Awesome Mac](https://github.com/jaywcjlove/awesome-mac)
 - [Awesome Mac CLI](github.co/herrbischoff/awesome-macos-command-line)
 - [The Eclectic Light Company](https://eclecticlight.co)
-- [Pondini Mirror Site](http://www.baligu.com/pondini/TM/Home.html)
+- [Web Interface for creating .plist for launchd tasks](http://launched.zerowidth.com)
+- [How to mount a Time Capsule volume under GNU/Linux](https://ineed.coffee/418/how-to-automatically-mount-and-umount-apple-time-capsule-on-linux/)
+- [How to mount and ISO filesystem in GNU/Linux](https://www.cyberciti.biz/tips/how-to-mount-iso-image-under-linux.html)
+- [How to mount DMG images within a GNU/Linux](http://slopjong.de/2013/01/22/mount-apple-disk-images-dmg-in-linux/)
+- [Debian EFI mode boot on a Macbook Pro, without rEFIt](https://glandium.org/blog/?p=2830)
+- [launchd.plist generator](http://launched.zerowidth.com)
