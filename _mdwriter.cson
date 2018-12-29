@@ -1,0 +1,29 @@
+# Markdown-Writer for Atom
+# https://atom.io/packages/markdown-writer
+#
+# To find latest and default configurations, refer to:
+# https://github.com/zhuochun/md-writer/blob/master/lib/config.cson
+#
+# Examples: https://github.com/zhuochun/md-writer/wiki/Settings#example-customizations
+#
+# NOTE 1: After edit, please run command `Window: Reload` or
+#         Use menu: View -> Developer -> Reload Window.
+# NOTE 2: Strings need to be quoted.
+#
+
+
+# Table of content (TOC) default options
+toc:
+  # Depth from/to, Number between 1-6
+  depthFrom: "1"
+  depthTo: "3"
+  # Insert anchor link
+  insertAnchor: "true"
+  # Chose Anchor method, one of: "github.com", "bitbucket.org", "ghost.org", "gitlab.com"
+  anchorMode: "github.com"
+
+# Template variables is a key-value map used in template string
+templateVariables:
+  # Bullet for unordered list. add ulBullet1, ulBullet2 if you want different bullet for nested list
+  # https://github.com/zhuochun/md-writer/wiki/Settings#use-different-unorder-list
+  ulBullet: "-"

@@ -1,94 +1,71 @@
+---
+tags: []
+---
+
 # macOS stuff
 
 My notes on macOS including resources, CLI stuff, referances and more!
 
+<details>
+  <summary><strong>Table of Contents</strong></summary>
+
 <!-- TOC -->
 
-- [macOS stuff](#macos-stuff)
-- [Boot/Startup](#bootstartup)
-  - [Startup Key Combos](#startup-key-combos)
-  - [Boot Options](#boot-options)
-    - [Less commonly used boot-args](#less-commonly-used-boot-args)
-      - ["reverse clamshell" mode](#reverse-clamshell-mode)
-      - [Kernel Debugging](#kernel-debugging)
-      - [Working with Darwin boot arguments](#working-with-darwin-boot-arguments)
-- [Finder](#finder)
-  - [Keyboard Commands](#keyboard-commands)
-    - [Show Hidden Files](#show-hidden-files)
-    - [Remove Protected Flag](#remove-protected-flag)
-    - [Show Full Path in Finder Title](#show-full-path-in-finder-title)
-    - [Path Bar](#path-bar)
-- [Hardware Information](#hardware-information)
-  - [List All Hardware Ports](#list-all-hardware-ports)
-  - [Remaining Battery Percentage](#remaining-battery-percentage)
-  - [Remaining Battery Time](#remaining-battery-time)
-  - [Show Connected Device's UDID](#show-connected-devices-udid)
-  - [Show Current Screen Resolution](#show-current-screen-resolution)
-  - [Show CPU Brand String](#show-cpu-brand-string)
-  - [Infrared Receiver](#infrared-receiver)
-  - [Display Serial Number](#display-serial-number)
-- [Browsers](#browsers)
-  - [Safari](#safari)
-    - [To use backspace to go back a page](#to-use-backspace-to-go-back-a-page)
-    - [Enable Develop Menu and Web Inspector](#enable-develop-menu-and-web-inspector)
-  - [Firefox](#firefox)
-- [Spotlight](#spotlight)
-  - [Turn Spotlight indexing off:](#turn-spotlight-indexing-off)
-  - [Erase the current index for all volumes:](#erase-the-current-index-for-all-volumes)
-  - [To turn spotlight indexing back on:](#to-turn-spotlight-indexing-back-on)
-  - [Search via Spotlight](#search-via-spotlight)
-  - [Show Spotlight Indexed Metadata](#show-spotlight-indexed-metadata)
-- [SSH](#ssh)
-  - [Permanently Add Private Key Passphrase to SSH Agent](#permanently-add-private-key-passphrase-to-ssh-agent)
-  - [Remote Login](#remote-login)
-- [Wi-Fi<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->](#wi-fi---toc-depthfrom1-depthto6-withlinks1-updateonsave1-orderedlist0---)
-  - [Join a Wi-Fi Network](#join-a-wi-fi-network)
-  - [Scan Available Access Points](#scan-available-access-points)
-  - [Run a wireless scan:](#run-a-wireless-scan)
-  - [Show Current SSID](#show-current-ssid)
-  - [Show Local IP Address](#show-local-ip-address)
-  - [Show Wi-Fi Connection History](#show-wi-fi-connection-history)
-  - [Show Wi-Fi Network Passwords](#show-wi-fi-network-passwords)
-  - [Turn on Wi-Fi Adapter](#turn-on-wi-fi-adapter)
-  - [Sniff wireless traffic on network](#sniff-wireless-traffic-on-network)
-- [Disk Utility](#disk-utility)
-  - [`diskutil`](#diskutil)
-- [Time Machine](#time-machine)
-  - [Common `tmutil` Commands](#common-tmutil-commands)
-    - [Enabling/Disabling Time Machine](#enablingdisabling-time-machine)
-    - [List all available backups](#list-all-available-backups)
-    - [List local snapshots](#list-local-snapshots)
-    - [Get information about the current Time Machine destination](#get-information-about-the-current-time-machine-destination)
-    - [Get information about the currently running backup](#get-information-about-the-currently-running-backup)
-    - [Exclude a folder from backup.](#exclude-a-folder-from-backup)
-    - [Include a folder that was previously excluded.](#include-a-folder-that-was-previously-excluded)
-  - ["Advanced" `tmutil` commands](#advanced-tmutil-commands)
-    - [Prevent TM from prompting to use new HD's as a backup volume](#prevent-tm-from-prompting-to-use-new-hds-as-a-backup-volume)
-    - [Verify Backups](#verify-backups)
-    - [Temporarily speeds up backups](#temporarily-speeds-up-backups)
-    - [Inherit an existing backup history](#inherit-an-existing-backup-history)
-    - [Associate a volume with an existing machine backup](#associate-a-volume-with-an-existing-machine-backup)
-    - [Make a backup of the current Time Machine LaunchDaemon](#make-a-backup-of-the-current-time-machine-launchdaemon)
-      - [Helpful resources](#helpful-resources)
-- [Misc](#misc)
-  - [AirDrop](#airdrop)
-    - [Disable Sudden Motion Sensor](#disable-sudden-motion-sensor)
-    - [Location of startup items:](#location-of-startup-items)
-    - [Enable 3 finger drag via CLI:](#enable-3-finger-drag-via-cli)
-    - [Software Update](#software-update)
-      - [Install All Available Software Updates](#install-all-available-software-updates)
-- [Resources](#resources)
+- [macOS stuff](#markdown-header-macos-stuff)
+  - [Boot/Startup](#markdown-header-bootstartup)
+    - [Startup Key Combos](#markdown-header-startup-key-combos)
+    - [Boot Options](#markdown-header-boot-options)
+    - [Less commonly used boot-args](#markdown-header-less-commonly-used-boot-args)
+    - [Location of startup items:](#markdown-header-location-of-startup-items)
+  - [Finder](#markdown-header-finder)
+    - [Keyboard Commands](#markdown-header-keyboard-commands)
+    - [Universal Commands](#markdown-header-universal-commands)
+    - [Show Hidden Files](#markdown-header-show-hidden-files)
+  - [Hardware Information](#markdown-header-hardware-information)
+    - [Useful Links](#markdown-header-useful-links)
+  - [Browsers](#markdown-header-browsers)
+    - [Safari](#markdown-header-safari)
+    - [Firefox](#markdown-header-firefox)
+  - [Spotlight](#markdown-header-spotlight)
+    - [Turn Spotlight indexing off:](#markdown-header-turn-spotlight-indexing-off)
+    - [Erase the current index for all volumes:](#markdown-header-erase-the-current-index-for-all-volumes)
+    - [To turn spotlight indexing back on:](#markdown-header-to-turn-spotlight-indexing-back-on)
+    - [Search via Spotlight](#markdown-header-search-via-spotlight)
+    - [Show Spotlight Indexed Metadata](#markdown-header-show-spotlight-indexed-metadata)
+  - [SSH](#markdown-header-ssh)
+    - [Permanently Add Private Key Passphrase to SSH Agent](#markdown-header-permanently-add-private-key-passphrase-to-ssh-agent)
+    - [Remote Login](#markdown-header-remote-login)
+  - [Wi-Fi<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->](#markdown-header-wi-fi-toc-depthfrom1-depthto6-withlinks1-updateonsave1-orderedlist0-)
+    - [Join a Wi-Fi Network](#markdown-header-join-a-wi-fi-network)
+    - [Scan Available Access Points](#markdown-header-scan-available-access-points)
+    - [Run a wireless scan:](#markdown-header-run-a-wireless-scan)
+    - [Show Current SSID](#markdown-header-show-current-ssid)
+    - [Show Local IP Address](#markdown-header-show-local-ip-address)
+    - [Show Wi-Fi Connection History](#markdown-header-show-wi-fi-connection-history)
+    - [Show Wi-Fi Network Passwords](#markdown-header-show-wi-fi-network-passwords)
+    - [Turn on Wi-Fi Adapter](#markdown-header-turn-on-wi-fi-adapter)
+    - [Sniff wireless traffic on network](#markdown-header-sniff-wireless-traffic-on-network)
+  - [Disk Utility](#markdown-header-disk-utility)
+    - [`diskutil`](#markdown-header-diskutil)
+  - [Time Machine](#markdown-header-time-machine)
+    - [Using `tmutil`](#markdown-header-using-tmutil)
+  - [Misc](#markdown-header-misc)
+    - [AirDrop](#markdown-header-airdrop)
+    - [Enable 3 finger drag via CLI:](#markdown-header-enable-3-finger-drag-via-cli)
+    - [Software Update](#markdown-header-software-update)
+  - [Resources](#markdown-header-resources)
 
-<!-- /TOC -->
+<!-- /TOC --></details>
 
-# Boot/Startup
+---
 
-## Startup Key Combos
+## Boot/Startup
+
+### Startup Key Combos
 
 <kbd>C</kbd> - Start up from a bootable CD, DVD, or USB thumb drive (such as macOS install media)  
 <kbd>D</kbd> - Start up in Apple Hardware Test (AHT)  
-<kbd>CMD</kbd>+<kbd>ALT</kbd>+<kbd>P</kbd>+<kbd>R</kbd> - Reset NVRAM
-Press until you hear startup sound a second time.  
+<kbd>CMD</kbd>+<kbd>ALT</kbd>+<kbd>P</kbd>+<kbd>R</kbd> - Reset NVRAM ; Press until you hear startup sound a second time.  
 <kbd>ALT</kbd> - Start up in Startup Manager, where you can select an macOS volume or network volume to start from.  
 <kbd>Eject</kbd> or <kbd>F12</kbd> - Ejects any removable media, such as an optical disc. Alternatively, you can hold the mouse or trackpad button.  
 <kbd>N</kbd> - Attempt to start up from a compatible network server (NetBoot).  
@@ -102,7 +79,7 @@ Press until you hear startup sound a second time.
 
 > For the best experience with startup keys, press the keys immediately after the startup tone plays.
 
-## Boot Options
+### Boot Options
 
 ```sh
 # Boot in single user mode without needing cmd+S
@@ -150,28 +127,48 @@ $ sudo nvram boot-args="debug=0x144"
 /Library/Preferences/SystemConfiguration/com.apple.Boot.plist
 ```
 
-# Finder
+### Location of startup items:
 
-## Keyboard Commands
+```
+# OS X Per-user agents.
+/System/Library/LaunchAgents/
 
-<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>R</kbd> - opens AirDrop
-<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>A</kbd> - opens the Applications folder
-<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> - Opens Computer
-<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>H</kbd> - opens your Home folder
-<kbd>cmd</kbd>+<kbd>Option</kbd>+<kbd>L</kbd> - Opens Downloads
-<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> - Opens iCloud Drive
-<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>D</kbd> - opens the Desktop folder
-<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> - Opens Documents
-<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> - Opens Library
-<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> - Opens Network
-<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> - Opens Recents
+# OS X System wide daemons.
+/System/Library/LaunchDaemons/
+
+# Per-user agents provided by the administrator.
+/Library/LaunchAgents/
+
+# System wide daemons provided by the administrator
+/Library/LaunchDaemons/
+
+# Per-user agents provided by the user.
+~/Library/LaunchAgents/
+```
+
+## Finder
+
+### Keyboard Commands
+
+<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>R</kbd> - Opens AirDrop  
+<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>A</kbd> - Opens the Applications folder  
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> - Opens Computer  
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> - Opens your Home folder  
+<kbd>cmd</kbd>+<kbd>Option</kbd>+<kbd>L</kbd> - Opens Downloads  
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> - Opens iCloud Drive  
+<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>D</kbd> - Opens the Desktop Folder  
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> - Opens Documents  
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> - Opens Library  
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> - Opens Network  
+<kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> - Opens Recents  
 <kbd>cmd</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> - Opens Utilities
-<kbd>cmd</kbd>+<kbd>,</kbd> - opens preferences
 
-> **This is a universal command and will work in mostly all applications that have a preferences pane.**
+### Universal Commands
 
-<kbd>cmd</kbd>+<kbd>space</kbd> - Toggles Spotlight
-<kbd>cmd</kbd>+<kbd>tab</kbd> - Toggles application switcher
+<kbd>cmd</kbd>+<kbd>,</kbd> - Opens preferences  
+<kbd>cmd</kbd>+<kbd>space</kbd> - Toggles Spotlight  
+<kbd>cmd</kbd>+<kbd>tab</kbd> - Toggles application switcher  
+<kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>.</kbd> - Show hidden files in Finder
 
 ### Show Hidden Files
 
@@ -183,21 +180,21 @@ $ defaults write com.apple.finder AppleShowAllFiles true
 $ defaults write com.apple.finder AppleShowAllFiles false
 ```
 
-**Alternatively you can press <kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>.</kbd> to quickly show hidden files rather than issuing a terminal command**
+> **Alternatively you can press <kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>.</kbd> to quickly show hidden files rather than issuing a terminal command**
 
-### Remove Protected Flag
+**Remove Protected Flag**
 
 ```sh
 $ sudo chflags -R nouchg /path/to/file/or/folder
 ```
 
-### Show Full Path in Finder Title
+**Show Full Path in Finder Title**
 
 ```sh
 $ defaults write com.apple.finder _FXShowPosixPathInTitle -bool true
 ```
 
-### Path Bar
+**Path Bar**
 
 ```sh
 # Show
@@ -207,45 +204,45 @@ $ defaults write com.apple.finder ShowPathbar -bool true
 $ defaults write com.apple.finder ShowPathbar -bool false
 ```
 
-# Hardware Information
+## Hardware Information
 
-#### List All Hardware Ports
+**List All Hardware Ports**
 
 ```sh
 $ networksetup -listallhardwareports
 ```
 
-#### Remaining Battery Percentage
+**Remaining Battery Percentage**
 
 ```sh
 $ pmset -g batt | egrep "([0-9]+\%).*" -o --colour=auto | cut -f1 -d';'
 ```
 
-### Remaining Battery Time
+**Remaining Battery Time**
 
 ```sh
 $ pmset -g batt | egrep "([0-9]+\%).*" -o --colour=auto | cut -f3 -d';'
 ```
 
-### Show Connected Device's UDID
+**Show Connected Device's UDID**
 
 ```sh
 $ system_profiler SPUSBDataType | sed -n -e '/iPad/,/Serial/p' -e '/iPhone/,/Serial/p'
 ```
 
-### Show Current Screen Resolution
+**Show Current Screen Resolution**
 
 ```sh
 $ system_profiler SPDisplaysDataType | grep Resolution
 ```
 
-### Show CPU Brand String
+**Show CPU Brand String**
 
 ```sh
 $ sysctl -n machdep.cpu.brand_string
 ```
 
-### Infrared Receiver
+**Infrared Receiver**
 
 ```sh
 # Status
@@ -258,17 +255,28 @@ $ defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceE
 $ defaults write /Library/Preferences/com.apple.driver.AppleIRController DeviceEnabled -int 0
 ```
 
-### Display Serial Number
+**Display Serial Number**
 
 ```sh
 $ system_profiler SPHardwareDataType|grep "Serial Number (system)" |awk '{print $4}'
 ```
 
-# Browsers
+**Disable Sudden Motion Sensor**  
+_Leaving this turned on is useless when you're using SSDs._
 
-## Safari
+```sh
+$ sudo pmset -a sms 0
+```
 
-### To use backspace to go back a page
+### Useful Links
+
+- [Apple Hardware Test - Github][599cb5b0]
+
+## Browsers
+
+### Safari
+
+**To use backspace to go back a page:**
 
 ```sh
 # Enable
@@ -278,7 +286,7 @@ $ defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.We
 $ defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebKit2BackspaceKeyNavigationEnabled -bool NO
 ```
 
-### Enable Develop Menu and Web Inspector
+**Enable Develop Menu and Web Inspector**
 
 ```sh
 $ defaults write com.apple.Safari IncludeInternalDebugMenu -bool true && \
@@ -288,7 +296,7 @@ defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebK
 defaults write -g WebKitDeveloperExtras -bool true
 ```
 
-## Firefox
+### Firefox
 
 Many Mozilla apps have a hidden CLI interface feature built within them. The following example will `cd` into the application then start the profile manager.
 
@@ -305,7 +313,11 @@ ln -s /Applications/Firefox.app/Contents/MacOS/firefox-bin /usr/local/bin/firefo
 $ alias firefox="/Applications/Firefox.app/Contents/MacOS/firefox"
 ```
 
-# Spotlight
+#### Keyboard Shortcuts
+
+http://mzl.la/16NAhwz
+
+## Spotlight
 
 ### Turn Spotlight indexing off:
 
@@ -337,7 +349,7 @@ $ mdfind -name 'searchterm'
 $ mdls /path/to/file
 ```
 
-# SSH
+## SSH
 
 ### Permanently Add Private Key Passphrase to SSH Agent
 
@@ -369,7 +381,7 @@ $ sudo systemsetup -setremotelogin on
 $ sudo systemsetup -setremotelogin off
 ```
 
-# Wi-Fi<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
+## Wi-Fi<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 ### Join a Wi-Fi Network
 
@@ -429,9 +441,9 @@ $ networksetup -setairportpower en0 on
 $ airport sniff 1
 ```
 
-# Disk Utility
+## Disk Utility
 
-## `diskutil`
+### `diskutil`
 
 _Taken from the man-page for `diskutil` in High Sierra_
 
@@ -481,11 +493,11 @@ Usage:  diskutil [quiet] <verb> <options>, where <verb> is as follows:
      apfs <verb>          (Perform additional verbs related to APFS)
 ```
 
-# Time Machine
+## Time Machine
 
-## Common `tmutil` Commands
+### Using `tmutil`
 
-### Enabling/Disabling Time Machine
+#### Enabling/Disabling Time Machine
 
 ```sh
 # enables backups
@@ -495,75 +507,101 @@ $ sudo tmutil enable
 $ sudo tmutil disable
 ```
 
-### List all available backups
+#### List all available backups
 
 ```sh
 $ tmutil listbackups
 ```
 
-### List local snapshots
+#### List local snapshots
 
 ```sh
 $ tmutil listlocalsnapshots /
 ```
 
-### Get information about the current Time Machine destination
+#### Get information about the current Time Machine destination
 
 ```sh
 $ tmutil destinationinfo
 ```
 
-### Get information about the currently running backup
+#### Get information about the currently running backup
 
 ```sh
 $ tmutil status
 ```
 
-### Exclude a folder from backup.
+#### Exclude a folder from backup.
 
 ```sh
 $ tmutil addexclusion /Users/elliot/Downloads
 ```
 
-### Include a folder that was previously excluded.
+#### To find excluded files using `mdfind`
+
+```sh
+$ sudo mdfind "com_apple_backup_excludeItem = 'com.apple.backupd'"
+```
+
+[Source][7b6d2d35]
+
+[7b6d2d35]: https://apple.stackexchange.com/questions/25779/on-os-x-what-files-are-excluded-by-rule-from-a-time-machine-backup "ThinkDifferent"
+
+#### Include a folder that was previously excluded.
 
 ```sh
 $ tmutil removeexclusion /Users/Batman/Downloads
 ```
 
-## "Advanced" `tmutil` commands
-
-### Prevent TM from prompting to use new HD's as a backup volume
+#### Prevent TM from prompting to use new HD's as a backup volume
 
 ```sh
 $ sudo defaults write /Library/Preferences/com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
 ```
 
-### Verify Backups
+#### Verify Backups
 
 ```sh
 $ sudo tmutil verifychecksums /path/to/backup
 ```
 
-### Temporarily speeds up backups
+#### Temporarily speeds up backups
 
 ```sh
 $ sudo sysctl debug.lowpri_throttle_enabled=0
 ```
 
-### Inherit an existing backup history
+#### Inherit an existing backup history
 
 ```sh
 $ sudo tmutil inheritbackup "/Volumes/Time Machine/Backups.backupdb/My Mac"
 ```
 
-### Associate a volume with an existing machine backup
+**From the `tmutil` man page:**
+
+> Machine directories and sparsebundles are owned by one computer at a time, and are tracked by unique identifiers rather than computer name, host name, or ethernet address. The `inheritbackup` verb reassigns the identity of the specified item, reconfiguring it so the current host recognizes it during backups. **When inheriting a sparsebundle, the machine directory within will also be claimed.**
+> Inheriting is typically only one step in the process of configuring a backup for use by a machine. You may also need to use `setdestination`, `associatedisk`, or both, depending on the situation.
+> One machine can own multiple machine directories and sparsebundles, but it is ill-advised for them to reside in the same place. In such a situation, which will be chosen during a backup is undefined. As a result, `inheritbackup` will attempt to detect possible identity collisions before making changes.
+
+#### Associate a volume with an existing machine backup
 
 ```sh
 $ sudo tmutil associatedisk -a "/Volumes/Macintosh HD" "/Volumes/Macintosh HD/Backups.backupdb/My Mac/Latest/Macintosh HD"
 ```
 
-### Make a backup of the current Time Machine LaunchDaemon
+**From the `tmutil` man page:**
+
+> **A concrete example of when and how you would use associatedisk:**  
+> After having problems with a volume, you decide to erase it and manually restore its contents from a Time Machine backup or copy of another nature. (I.e., not via Time Machine System Restore or Migration Assistant.) On your next incremental backup, the data will be copied anew, as though none of it had been backed up before.
+> Technically, it is true that the data has not been backed up, given the new UUID. However, this is probably not what you want Time Machine to do. You would then use associatedisk to reconfigure the backup so it appears that this volume has been backed up previously:
+>
+> ```sh
+> $ thermopylae: ̃ thoth$ sudo tmutil associatedisk [-a] "/Volumes/MyNewStuffDisk" "/Vol- umes/Chronoton/Backups.backupdb/thermopylae/Latest/MyStuff"
+> ```
+>
+> The result of the above command would associate the snapshot volume `MyStuff` in the specified snapshot with the source volume `MyNewStuffDisk`. The snapshot volume would also be renamed to match. The `−a` option tells associatedisk to find all snapshot volumes in the same machine directory that match the identity of `MyStuff`, and then perform the association on all of them.
+
+#### Make a backup of the current Time Machine LaunchDaemon
 
 ```sh
 $ sudo cp /System/Library/LaunchDaemons/com.apple.backupd-auto.plist /System/Library/LaunchDaemons/com.apple.backupd-auto.plist.original
@@ -574,9 +612,9 @@ $ sudo cp /System/Library/LaunchDaemons/com.apple.backupd-auto.plist /System/Lib
 - [Pondini Mirror Site](http://www.baligu.com/pondini/TM/Home.html)
 - [Timedog](https://github.com/nlfiedler/timedog)
 
-# Misc
+## Misc
 
-## AirDrop
+### AirDrop
 
 ```sh
 # Enable AirDrop over Ethernet and on Unsupported Macs
@@ -587,33 +625,6 @@ $ defaults remove com.apple.NetworkBrowser DisableAirDrop
 
 # Disable
 $ defaults write com.apple.NetworkBrowser DisableAirDrop -bool YES
-```
-
-### Disable Sudden Motion Sensor
-
-_Leaving this turned on is useless when you're using SSDs._
-
-```sh
-$ sudo pmset -a sms 0
-```
-
-### Location of startup items:
-
-```
-# OS X Per-user agents.
-/System/Library/LaunchAgents/
-
-# OS X System wide daemons.
-/System/Library/LaunchDaemons/
-
-# Per-user agents provided by the administrator.
-/Library/LaunchAgents/
-
-# System wide daemons provided by the administrator
-/Library/LaunchDaemons/
-
-# Per-user agents provided by the user.
-~/Library/LaunchAgents/
 ```
 
 ### Enable 3 finger drag via CLI:
@@ -632,9 +643,9 @@ $ sudo softwareupdate -ia
 
 ---
 
-# Resources
+## Resources
 
-- [Apple Hardware Test Downloads](https://github.com/upekkha/AppleHardwareTest)
+- [Apple Hardware Test Downloads][599cb5b0]
 - [Awesome Mac](https://github.com/jaywcjlove/awesome-mac)
 - [Awesome Mac CLI](github.co/herrbischoff/awesome-macos-command-line)
 - [The Eclectic Light Company](https://eclecticlight.co)
@@ -644,3 +655,6 @@ $ sudo softwareupdate -ia
 - [How to mount DMG images within a GNU/Linux](http://slopjong.de/2013/01/22/mount-apple-disk-images-dmg-in-linux/)
 - [Debian EFI mode boot on a Macbook Pro, without rEFIt](https://glandium.org/blog/?p=2830)
 - [launchd.plist generator](http://launched.zerowidth.com)
+- [Diagnosing & Treating Time Machine Problems in Terminal](https://eclecticlight.co/2017/02/16/diagnosing-and-treating-time-machine-problems-in-terminal/)
+
+  [599cb5b0]: https://github.com/upekkha/AppleHardwareTest "AHT"
