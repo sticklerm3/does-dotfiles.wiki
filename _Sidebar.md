@@ -1,1 +1,2 @@
-# The Death Star Operatimg Guide
+# The Death Star Operator's Handbook
+
