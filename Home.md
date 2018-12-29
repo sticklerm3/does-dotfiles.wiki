@@ -1,4 +1,4 @@
-# The Death Star User Manual
+# The Death Operator's Handbook
 
 ![](https://i.imgur.com/ZkPcKh2.jpg)
 
