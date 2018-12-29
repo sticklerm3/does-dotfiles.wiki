@@ -1,7 +1,5 @@
 # The Death Star Operator's Handbook
-=======
 ---
-
 > Warning These pages are still under construction.
 
 - [Home](home.markdown)
