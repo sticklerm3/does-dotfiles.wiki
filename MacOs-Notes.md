@@ -1,7 +1,3 @@
----
-tags: []
----
-
 # macOS stuff
 
 My notes on macOS including resources, CLI stuff, referances and more!
